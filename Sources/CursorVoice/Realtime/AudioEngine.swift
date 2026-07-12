@@ -64,6 +64,7 @@ final class AudioEngine {
                                          channels: 1,
                                          interleaved: true)!
         inputConverter = AVAudioConverter(from: inputFormat, to: targetFormat)
+        inputConverter?.channelMap = [0]
 
         input.installTap(onBus: 0, bufferSize: 1024, format: inputFormat) { [weak self] buffer, _ in
             self?.handleInput(buffer: buffer, targetFormat: targetFormat)
